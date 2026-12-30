@@ -18,6 +18,7 @@ jobs:
           gradle-version: '8.7'
       - run: unzip -o SkyStarTV-stage2.zip -d src
       - run: find src -exec touch {} +
+      - run: sed -i "s#mavenCentral()#maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; mavenCentral()#g" src/settings.gradle
       - run: gradle -p src assembleDebug
       - uses: actions/upload-artifact@v4
         with:
